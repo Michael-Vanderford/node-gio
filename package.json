@@ -1,0 +1,25 @@
+{
+  "name": "node-gio",
+  "version": "1.0.3",
+  "description": "C++ libgio utility for node",
+  "main": "./build/Release/gio",
+  "type": "module",
+  "scripts": {
+    "build": "npx node-gyp configure build --target=37.10.3 --dist-url=https://electronjs.org/headers"
+  },
+  "keywords": [
+    "libgio",
+    "gio"
+  ],
+  "author": "Michael Vanderford",
+  "license": "GPLv3",
+  "gypfile": true,
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "nan": "^2.23.0",
+    "node-gyp": "^11.4.2"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.5.0"
+  }
+}
