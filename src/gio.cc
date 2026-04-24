@@ -26,6 +26,9 @@
 # elif __has_include(<tracker-sparql.h>)
 #  include <tracker-sparql.h>
 #  define HAVE_TRACKER_LIB 1
+# elif __has_include(<tinysparql.h>)
+#  include <tinysparql.h>
+#  define HAVE_TRACKER_LIB 1
 # else
 #  define HAVE_TRACKER_LIB 0
 # endif
@@ -2191,7 +2194,7 @@ Value du(const CallbackInfo& info) {
 
     gboolean measured = g_file_measure_disk_usage(
         src,
-        G_FILE_MEASURE_NONE,
+        G_FILE_MEASURE_REPORT_ANY_ERROR, // Continue on errors, report partial usage
         NULL,
         NULL,
         NULL,
@@ -2203,12 +2206,14 @@ Value du(const CallbackInfo& info) {
 
     g_object_unref(src);
 
-    if (!measured) {
+    // If nothing could be measured at all, still throw
+    if (!measured && diskUsage == 0) {
         std::string msg = error ? error->message : "Failed to measure disk usage.";
         if (error) g_error_free(error);
         Error::New(env, msg).ThrowAsJavaScriptException();
         return env.Null();
     }
+    if (error) g_error_free(error); // Free error if set, but still return usage
 
     return Number::New(env, static_cast<double>(diskUsage));
 }
@@ -2976,13 +2981,33 @@ Value find(const CallbackInfo& info) {
     bool hasDateTo = false;
     bool hasMinSize = false;
     bool hasMaxSize = false;
+    bool hasFolderDepth = false;
     gint64 dateFrom = 0;
     gint64 dateTo = 0;
     gint64 minSize = 0;
     gint64 maxSize = 0;
+    int folderDepth = -1; // -1 means unlimited
 
     auto throw_option_type_error = [&](const std::string& field, const std::string& expected) {
         TypeError::New(env, (field + " must be " + expected + ".").c_str()).ThrowAsJavaScriptException();
+    };
+
+    auto parse_int_option = [&](const char* fieldName, int* outValue) {
+        if (!hasFilterOptions || !filterOptions.Has(fieldName)) {
+            return true;
+        }
+        Value value = filterOptions.Get(fieldName);
+        if (!value.IsNumber()) {
+            throw_option_type_error(fieldName, "an integer");
+            return false;
+        }
+        double numericValue = value.As<Number>().DoubleValue();
+        if (!std::isfinite(numericValue) || numericValue < 0 || std::floor(numericValue) != numericValue) {
+            throw_option_type_error(fieldName, "a non-negative integer");
+            return false;
+        }
+        *outValue = static_cast<int>(numericValue);
+        return true;
     };
 
     auto parse_size_option = [&](const char* fieldName, gint64* outValue) {
@@ -3054,7 +3079,8 @@ Value find(const CallbackInfo& info) {
     if (!parse_date_option("dateFrom", &dateFrom) ||
         !parse_date_option("dateTo", &dateTo) ||
         !parse_size_option("minSize", &minSize) ||
-        !parse_size_option("maxSize", &maxSize)) {
+        !parse_size_option("maxSize", &maxSize) ||
+        !parse_int_option("folderDepth", &folderDepth)) {
         return env.Null();
     }
 
@@ -3062,6 +3088,7 @@ Value find(const CallbackInfo& info) {
     hasDateTo = hasFilterOptions && filterOptions.Has("dateTo");
     hasMinSize = hasFilterOptions && filterOptions.Has("minSize");
     hasMaxSize = hasFilterOptions && filterOptions.Has("maxSize");
+    hasFolderDepth = hasFilterOptions && filterOptions.Has("folderDepth");
 
     if (hasDateFrom && hasDateTo && dateFrom > dateTo) {
         TypeError::New(env, "dateFrom must be less than or equal to dateTo.").ThrowAsJavaScriptException();
@@ -3305,9 +3332,12 @@ Value find(const CallbackInfo& info) {
             return "Failed to create fallback search root";
         }
 
-        std::function<void(GFile*)> walk_directory;
-        walk_directory = [&](GFile* directory) {
+        std::function<void(GFile*, int)> walk_directory;
+        walk_directory = [&](GFile* directory, int depth) {
             if (index >= FIND_RESULT_LIMIT) {
+                return;
+            }
+            if (folderDepth >= 0 && depth > folderDepth) {
                 return;
             }
 
@@ -3343,7 +3373,7 @@ Value find(const CallbackInfo& info) {
                 }
 
                 if (child_type == G_FILE_TYPE_DIRECTORY) {
-                    walk_directory(child);
+                    walk_directory(child, depth + 1);
                 }
 
                 g_object_unref(child_info);
@@ -3360,7 +3390,7 @@ Value find(const CallbackInfo& info) {
             g_object_unref(enumerator);
         };
 
-        walk_directory(fallbackRoot);
+        walk_directory(fallbackRoot, 0);
         g_object_unref(fallbackRoot);
         return "";
     };

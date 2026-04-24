@@ -5,7 +5,8 @@
   "main": "./build/Release/gio",
   "type": "module",
   "scripts": {
-    "build": "npx node-gyp configure build --target=37.10.3 --dist-url=https://electronjs.org/headers"
+    "build": "npx node-gyp configure build --target=37.10.3 --dist-url=https://electronjs.org/headers",
+    "test": "node --test src/tests"
   },
   "keywords": [
     "libgio",
