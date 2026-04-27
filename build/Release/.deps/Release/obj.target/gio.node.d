@@ -1,1 +1,1 @@
-cmd_Release/obj.target/gio.node := g++ -o Release/obj.target/gio.node -shared -pthread -rdynamic -m64  -Wl,-soname=gio.node -Wl,--start-group Release/obj.target/gio/src/gio.o -Wl,--end-group -ltracker-sparql-3.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0
+cmd_Release/obj.target/gio.node := g++ -o Release/obj.target/gio.node -shared -pthread -rdynamic -m64  -Wl,-soname=gio.node -Wl,--start-group Release/obj.target/gio/src/gio.o -Wl,--end-group -lm -ldl -ltinysparql-3.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0

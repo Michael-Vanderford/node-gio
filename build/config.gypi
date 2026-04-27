@@ -499,15 +499,15 @@
     "python": "/usr/bin/python3",
     "standalone_static_library": 1,
     "target": "37.10.3",
-    "global_prefix": "/home/michael/.nvm/versions/node/v24.14.0",
+    "global_prefix": "/usr/local",
     "init_module": "/home/michael/.npm-init.js",
-    "globalconfig": "/home/michael/.nvm/versions/node/v24.14.0/etc/npmrc",
-    "node_gyp": "/home/michael/.nvm/versions/node/v24.14.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
+    "globalconfig": "/usr/local/etc/npmrc",
+    "node_gyp": "/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
     "cache": "/home/michael/.npm",
-    "npm_version": "11.9.0",
-    "prefix": "/home/michael/.nvm/versions/node/v24.14.0",
+    "npm_version": "11.6.2",
+    "prefix": "/usr/local",
     "local_prefix": "/home/michael/source/repos/gio",
     "userconfig": "/home/michael/.npmrc",
-    "user_agent": "npm/11.9.0 node/v24.14.0 linux x64 workspaces/false"
+    "user_agent": "npm/11.6.2 node/v24.11.1 linux x64 workspaces/false"
   }
 }

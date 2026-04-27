@@ -19,22 +19,22 @@
 #include <vector>
 #include <fcntl.h>
 
-#if defined(__has_include)
-# if __has_include(<libtracker-sparql/tracker-sparql.h>)
-#  include <libtracker-sparql/tracker-sparql.h>
-#  define HAVE_TRACKER_LIB 1
-# elif __has_include(<tracker-sparql.h>)
-#  include <tracker-sparql.h>
-#  define HAVE_TRACKER_LIB 1
-# elif __has_include(<tinysparql.h>)
-#  include <tinysparql.h>
-#  define HAVE_TRACKER_LIB 1
-# else
-#  define HAVE_TRACKER_LIB 0
-# endif
-#else
-# define HAVE_TRACKER_LIB 0
-#endif
+// #if defined(__has_include)
+// # if __has_include(<libtracker-sparql/tracker-sparql.h>)
+// #  include <libtracker-sparql/tracker-sparql.h>
+// #  define HAVE_TRACKER_LIB 1
+// # elif __has_include(<tracker-sparql.h>)
+// #  include <tracker-sparql.h>
+// #  define HAVE_TRACKER_LIB 1
+// # elif __has_include(<tinysparql.h>)
+// #  include <tinysparql.h>
+// #  define HAVE_TRACKER_LIB 1
+// # else
+// #  define HAVE_TRACKER_LIB 0
+// # endif
+// #else
+// # define HAVE_TRACKER_LIB 0
+// #endif
 
 using namespace Napi;
 
@@ -3395,223 +3395,223 @@ Value find(const CallbackInfo& info) {
         return "";
     };
 
-    #if HAVE_TRACKER_LIB
-    std::string qEscaped;
-    qEscaped.reserve(query.size());
-    for (char c : query) {
-        if (c == '\\' || c == '\'') {
-            qEscaped += '\\';
-        }
-        qEscaped += c;
-    }
+    // #if HAVE_TRACKER_LIB
+    // std::string qEscaped;
+    // qEscaped.reserve(query.size());
+    // for (char c : query) {
+    //     if (c == '\\' || c == '\'') {
+    //         qEscaped += '\\';
+    //     }
+    //     qEscaped += c;
+    // }
 
-    std::string sparql =
-        "PREFIX nfo: <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#>\n"
-        "SELECT DISTINCT ?uri WHERE {\n"
-        "  ?uri a nfo:FileDataObject ;\n"
-        "       nfo:fileName ?name .\n"
-        "  FILTER(CONTAINS(LCASE(?name), LCASE('" + qEscaped + "')))\n"
-        "}\n"
-        "LIMIT 1000\n";
+    // std::string sparql =
+    //     "PREFIX nfo: <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#>\n"
+    //     "SELECT DISTINCT ?uri WHERE {\n"
+    //     "  ?uri a nfo:FileDataObject ;\n"
+    //     "       nfo:fileName ?name .\n"
+    //     "  FILTER(CONTAINS(LCASE(?name), LCASE('" + qEscaped + "')))\n"
+    //     "}\n"
+    //     "LIMIT 1000\n";
 
-    constexpr int FIND_TRACKER_TIMEOUT_MS = 8000;
-    auto start_watchdog = [&](GCancellable* cancellable, int timeout_ms) {
-        auto done = std::make_shared<std::atomic<bool>>(false);
-        g_object_ref(cancellable);
-        std::thread([cancellable, done, timeout_ms]() {
-            std::this_thread::sleep_for(std::chrono::milliseconds(timeout_ms));
-            if (!done->load(std::memory_order_acquire)) {
-                g_cancellable_cancel(cancellable);
-            }
-            g_object_unref(cancellable);
-        }).detach();
-        return done;
-    };
+    // constexpr int FIND_TRACKER_TIMEOUT_MS = 8000;
+    // auto start_watchdog = [&](GCancellable* cancellable, int timeout_ms) {
+    //     auto done = std::make_shared<std::atomic<bool>>(false);
+    //     g_object_ref(cancellable);
+    //     std::thread([cancellable, done, timeout_ms]() {
+    //         std::this_thread::sleep_for(std::chrono::milliseconds(timeout_ms));
+    //         if (!done->load(std::memory_order_acquire)) {
+    //             g_cancellable_cancel(cancellable);
+    //         }
+    //         g_object_unref(cancellable);
+    //     }).detach();
+    //     return done;
+    // };
 
-    auto tracker_error_message = [](GError* err, const char* fallback) {
-        std::string msg = (err && err->message) ? err->message : fallback;
-        if (err && g_error_matches(err, G_IO_ERROR, G_IO_ERROR_CANCELLED)) {
-            msg = "Tracker operation timed out";
-        }
-        return msg;
-    };
+    // auto tracker_error_message = [](GError* err, const char* fallback) {
+    //     std::string msg = (err && err->message) ? err->message : fallback;
+    //     if (err && g_error_matches(err, G_IO_ERROR, G_IO_ERROR_CANCELLED)) {
+    //         msg = "Tracker operation timed out";
+    //     }
+    //     return msg;
+    // };
 
-    const char* dbus_session = g_getenv("DBUS_SESSION_BUS_ADDRESS");
-    if (dbus_session == nullptr || dbus_session[0] == '\0') {
-        std::string fallback_error = run_filesystem_fallback();
-        if (!fallback_error.empty()) {
-            if (root) g_object_unref(root);
-            callback.MakeCallback(env.Global(), { Error::New(env, fallback_error).Value(), env.Undefined() });
-            return env.Undefined();
-        }
-        if (root) g_object_unref(root);
-        callback.MakeCallback(env.Global(), { env.Null(), resultArray });
-        return env.Undefined();
-    }
+    // const char* dbus_session = g_getenv("DBUS_SESSION_BUS_ADDRESS");
+    // if (dbus_session == nullptr || dbus_session[0] == '\0') {
+    //     std::string fallback_error = run_filesystem_fallback();
+    //     if (!fallback_error.empty()) {
+    //         if (root) g_object_unref(root);
+    //         callback.MakeCallback(env.Global(), { Error::New(env, fallback_error).Value(), env.Undefined() });
+    //         return env.Undefined();
+    //     }
+    //     if (root) g_object_unref(root);
+    //     callback.MakeCallback(env.Global(), { env.Null(), resultArray });
+    //     return env.Undefined();
+    // }
 
-    GError* bus_error = nullptr;
-    GCancellable* bus_cancellable = g_cancellable_new();
-    auto bus_done = start_watchdog(bus_cancellable, 2000);
-    GDBusConnection* session_bus = g_bus_get_sync(G_BUS_TYPE_SESSION, bus_cancellable, &bus_error);
-    bus_done->store(true, std::memory_order_release);
-    g_object_unref(bus_cancellable);
-    if (bus_error != nullptr || session_bus == nullptr) {
-        std::string msg = tracker_error_message(bus_error, "Failed to connect to session D-Bus");
-        if (bus_error) g_error_free(bus_error);
-        std::string fallback_error = run_filesystem_fallback();
-        if (!fallback_error.empty()) {
-            if (root) g_object_unref(root);
-            callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
-            return env.Undefined();
-        }
-        if (root) g_object_unref(root);
-        callback.MakeCallback(env.Global(), { env.Null(), resultArray });
-        return env.Undefined();
-    }
+    // GError* bus_error = nullptr;
+    // GCancellable* bus_cancellable = g_cancellable_new();
+    // auto bus_done = start_watchdog(bus_cancellable, 2000);
+    // GDBusConnection* session_bus = g_bus_get_sync(G_BUS_TYPE_SESSION, bus_cancellable, &bus_error);
+    // bus_done->store(true, std::memory_order_release);
+    // g_object_unref(bus_cancellable);
+    // if (bus_error != nullptr || session_bus == nullptr) {
+    //     std::string msg = tracker_error_message(bus_error, "Failed to connect to session D-Bus");
+    //     if (bus_error) g_error_free(bus_error);
+    //     std::string fallback_error = run_filesystem_fallback();
+    //     if (!fallback_error.empty()) {
+    //         if (root) g_object_unref(root);
+    //         callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
+    //         return env.Undefined();
+    //     }
+    //     if (root) g_object_unref(root);
+    //     callback.MakeCallback(env.Global(), { env.Null(), resultArray });
+    //     return env.Undefined();
+    // }
 
-    bus_error = nullptr;
-    GCancellable* owner_cancellable = g_cancellable_new();
-    auto owner_done = start_watchdog(owner_cancellable, 2000);
-    GVariant* owner_variant = g_dbus_connection_call_sync(
-        session_bus,
-        "org.freedesktop.DBus",
-        "/org/freedesktop/DBus",
-        "org.freedesktop.DBus",
-        "NameHasOwner",
-        g_variant_new("(s)", "org.freedesktop.Tracker3.Miner.Files"),
-        G_VARIANT_TYPE("(b)"),
-        G_DBUS_CALL_FLAGS_NONE,
-        1500,
-        owner_cancellable,
-        &bus_error);
-    owner_done->store(true, std::memory_order_release);
-    g_object_unref(owner_cancellable);
+    // bus_error = nullptr;
+    // GCancellable* owner_cancellable = g_cancellable_new();
+    // auto owner_done = start_watchdog(owner_cancellable, 2000);
+    // GVariant* owner_variant = g_dbus_connection_call_sync(
+    //     session_bus,
+    //     "org.freedesktop.DBus",
+    //     "/org/freedesktop/DBus",
+    //     "org.freedesktop.DBus",
+    //     "NameHasOwner",
+    //     g_variant_new("(s)", "org.freedesktop.Tracker3.Miner.Files"),
+    //     G_VARIANT_TYPE("(b)"),
+    //     G_DBUS_CALL_FLAGS_NONE,
+    //     1500,
+    //     owner_cancellable,
+    //     &bus_error);
+    // owner_done->store(true, std::memory_order_release);
+    // g_object_unref(owner_cancellable);
 
-    if (bus_error != nullptr || owner_variant == nullptr) {
-        std::string msg = tracker_error_message(bus_error, "Failed to query session D-Bus owner for Tracker miner");
-        if (bus_error) g_error_free(bus_error);
-        g_object_unref(session_bus);
-        std::string fallback_error = run_filesystem_fallback();
-        if (!fallback_error.empty()) {
-            if (root) g_object_unref(root);
-            callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
-            return env.Undefined();
-        }
-        if (root) g_object_unref(root);
-        callback.MakeCallback(env.Global(), { env.Null(), resultArray });
-        return env.Undefined();
-    }
+    // if (bus_error != nullptr || owner_variant == nullptr) {
+    //     std::string msg = tracker_error_message(bus_error, "Failed to query session D-Bus owner for Tracker miner");
+    //     if (bus_error) g_error_free(bus_error);
+    //     g_object_unref(session_bus);
+    //     std::string fallback_error = run_filesystem_fallback();
+    //     if (!fallback_error.empty()) {
+    //         if (root) g_object_unref(root);
+    //         callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
+    //         return env.Undefined();
+    //     }
+    //     if (root) g_object_unref(root);
+    //     callback.MakeCallback(env.Global(), { env.Null(), resultArray });
+    //     return env.Undefined();
+    // }
 
-    gboolean has_owner = FALSE;
-    g_variant_get(owner_variant, "(b)", &has_owner);
-    g_variant_unref(owner_variant);
-    if (!has_owner) {
-        g_object_unref(session_bus);
-        std::string fallback_error = run_filesystem_fallback();
-        if (!fallback_error.empty()) {
-            if (root) g_object_unref(root);
-            callback.MakeCallback(env.Global(), { Error::New(env, std::string("Tracker miner service is unavailable on the session bus; fallback failed: ") + fallback_error).Value(), env.Undefined() });
-            return env.Undefined();
-        }
-        if (root) g_object_unref(root);
-        callback.MakeCallback(env.Global(), { env.Null(), resultArray });
-        return env.Undefined();
-    }
+    // gboolean has_owner = FALSE;
+    // g_variant_get(owner_variant, "(b)", &has_owner);
+    // g_variant_unref(owner_variant);
+    // if (!has_owner) {
+    //     g_object_unref(session_bus);
+    //     std::string fallback_error = run_filesystem_fallback();
+    //     if (!fallback_error.empty()) {
+    //         if (root) g_object_unref(root);
+    //         callback.MakeCallback(env.Global(), { Error::New(env, std::string("Tracker miner service is unavailable on the session bus; fallback failed: ") + fallback_error).Value(), env.Undefined() });
+    //         return env.Undefined();
+    //     }
+    //     if (root) g_object_unref(root);
+    //     callback.MakeCallback(env.Global(), { env.Null(), resultArray });
+    //     return env.Undefined();
+    // }
 
-    GError* tracker_error = nullptr;
-    TrackerSparqlConnection *conn = tracker_sparql_connection_bus_new("org.freedesktop.Tracker3.Miner.Files", NULL, session_bus, &tracker_error);
-    g_object_unref(session_bus);
-    if (tracker_error != nullptr || conn == nullptr) {
-        std::string msg = tracker_error_message(tracker_error, "Failed to connect to Tracker library");
-        if (tracker_error) g_error_free(tracker_error);
-        std::string fallback_error = run_filesystem_fallback();
-        if (!fallback_error.empty()) {
-            if (root) g_object_unref(root);
-            callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
-            return env.Undefined();
-        }
-        if (root) g_object_unref(root);
-        callback.MakeCallback(env.Global(), { env.Null(), resultArray });
-        return env.Undefined();
-    }
+    // GError* tracker_error = nullptr;
+    // TrackerSparqlConnection *conn = tracker_sparql_connection_bus_new("org.freedesktop.Tracker3.Miner.Files", NULL, session_bus, &tracker_error);
+    // g_object_unref(session_bus);
+    // if (tracker_error != nullptr || conn == nullptr) {
+    //     std::string msg = tracker_error_message(tracker_error, "Failed to connect to Tracker library");
+    //     if (tracker_error) g_error_free(tracker_error);
+    //     std::string fallback_error = run_filesystem_fallback();
+    //     if (!fallback_error.empty()) {
+    //         if (root) g_object_unref(root);
+    //         callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
+    //         return env.Undefined();
+    //     }
+    //     if (root) g_object_unref(root);
+    //     callback.MakeCallback(env.Global(), { env.Null(), resultArray });
+    //     return env.Undefined();
+    // }
 
-    tracker_error = nullptr;
-    GCancellable* query_cancellable = g_cancellable_new();
-    auto query_done = start_watchdog(query_cancellable, FIND_TRACKER_TIMEOUT_MS);
-    TrackerSparqlCursor *cursor = tracker_sparql_connection_query(conn, sparql.c_str(), query_cancellable, &tracker_error);
-    query_done->store(true, std::memory_order_release);
-    g_object_unref(query_cancellable);
-    if (tracker_error != nullptr || cursor == nullptr) {
-        std::string msg = tracker_error_message(tracker_error, "Tracker query failed");
-        if (tracker_error) g_error_free(tracker_error);
-        g_object_unref(conn);
-        std::string fallback_error = run_filesystem_fallback();
-        if (!fallback_error.empty()) {
-            if (root) g_object_unref(root);
-            callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
-            return env.Undefined();
-        }
-        if (root) g_object_unref(root);
-        callback.MakeCallback(env.Global(), { env.Null(), resultArray });
-        return env.Undefined();
-    }
+    // tracker_error = nullptr;
+    // GCancellable* query_cancellable = g_cancellable_new();
+    // auto query_done = start_watchdog(query_cancellable, FIND_TRACKER_TIMEOUT_MS);
+    // TrackerSparqlCursor *cursor = tracker_sparql_connection_query(conn, sparql.c_str(), query_cancellable, &tracker_error);
+    // query_done->store(true, std::memory_order_release);
+    // g_object_unref(query_cancellable);
+    // if (tracker_error != nullptr || cursor == nullptr) {
+    //     std::string msg = tracker_error_message(tracker_error, "Tracker query failed");
+    //     if (tracker_error) g_error_free(tracker_error);
+    //     g_object_unref(conn);
+    //     std::string fallback_error = run_filesystem_fallback();
+    //     if (!fallback_error.empty()) {
+    //         if (root) g_object_unref(root);
+    //         callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
+    //         return env.Undefined();
+    //     }
+    //     if (root) g_object_unref(root);
+    //     callback.MakeCallback(env.Global(), { env.Null(), resultArray });
+    //     return env.Undefined();
+    // }
 
-    tracker_error = nullptr;
-    GCancellable* iter_cancellable = g_cancellable_new();
-    auto iter_done = start_watchdog(iter_cancellable, FIND_TRACKER_TIMEOUT_MS);
-    while (tracker_sparql_cursor_next(cursor, iter_cancellable, &tracker_error)) {
-        const char *uri_c = tracker_sparql_cursor_get_string(cursor, 0, NULL);
-        if (uri_c == nullptr || uri_c[0] == '\0') {
-            continue;
-        }
+    // tracker_error = nullptr;
+    // GCancellable* iter_cancellable = g_cancellable_new();
+    // auto iter_done = start_watchdog(iter_cancellable, FIND_TRACKER_TIMEOUT_MS);
+    // while (tracker_sparql_cursor_next(cursor, iter_cancellable, &tracker_error)) {
+    //     const char *uri_c = tracker_sparql_cursor_get_string(cursor, 0, NULL);
+    //     if (uri_c == nullptr || uri_c[0] == '\0') {
+    //         continue;
+    //     }
 
-        GFile* file = nullptr;
-        char* scheme = g_uri_parse_scheme(uri_c);
-        if (scheme != nullptr) {
-            g_free(scheme);
-            file = g_file_new_for_uri(uri_c);
-        } else {
-            file = g_file_new_for_path(uri_c);
-        }
+    //     GFile* file = nullptr;
+    //     char* scheme = g_uri_parse_scheme(uri_c);
+    //     if (scheme != nullptr) {
+    //         g_free(scheme);
+    //         file = g_file_new_for_uri(uri_c);
+    //     } else {
+    //         file = g_file_new_for_path(uri_c);
+    //     }
 
-        if (file != nullptr) {
-            push_file(file);
-            g_object_unref(file);
-        }
-    }
-    iter_done->store(true, std::memory_order_release);
-    g_object_unref(iter_cancellable);
+    //     if (file != nullptr) {
+    //         push_file(file);
+    //         g_object_unref(file);
+    //     }
+    // }
+    // iter_done->store(true, std::memory_order_release);
+    // g_object_unref(iter_cancellable);
 
-    if (tracker_error != nullptr) {
-        std::string msg = tracker_error_message(tracker_error, "Tracker cursor iteration failed");
-        g_error_free(tracker_error);
-        g_object_unref(cursor);
-        g_object_unref(conn);
-        std::string fallback_error = run_filesystem_fallback();
-        if (!fallback_error.empty()) {
-            if (root) g_object_unref(root);
-            callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
-            return env.Undefined();
-        }
-        if (root) g_object_unref(root);
-        callback.MakeCallback(env.Global(), { env.Null(), resultArray });
-        return env.Undefined();
-    }
+    // if (tracker_error != nullptr) {
+    //     std::string msg = tracker_error_message(tracker_error, "Tracker cursor iteration failed");
+    //     g_error_free(tracker_error);
+    //     g_object_unref(cursor);
+    //     g_object_unref(conn);
+    //     std::string fallback_error = run_filesystem_fallback();
+    //     if (!fallback_error.empty()) {
+    //         if (root) g_object_unref(root);
+    //         callback.MakeCallback(env.Global(), { Error::New(env, msg + "; fallback failed: " + fallback_error).Value(), env.Undefined() });
+    //         return env.Undefined();
+    //     }
+    //     if (root) g_object_unref(root);
+    //     callback.MakeCallback(env.Global(), { env.Null(), resultArray });
+    //     return env.Undefined();
+    // }
 
-    g_object_unref(cursor);
-    g_object_unref(conn);
-    #else
-    (void)push_file;
-    std::string fallback_error = run_filesystem_fallback();
-    if (!fallback_error.empty()) {
-        if (root) g_object_unref(root);
-        callback.MakeCallback(env.Global(), { Error::New(env, std::string("find requires tracker-sparql development headers/libraries at build time; fallback failed: ") + fallback_error).Value(), env.Undefined() });
-        return env.Undefined();
-    }
-    if (root) g_object_unref(root);
-    callback.MakeCallback(env.Global(), { env.Null(), resultArray });
-    return env.Undefined();
-    #endif
+    // g_object_unref(cursor);
+    // g_object_unref(conn);
+    // #else
+    // (void)push_file;
+    // std::string fallback_error = run_filesystem_fallback();
+    // if (!fallback_error.empty()) {
+    //     if (root) g_object_unref(root);
+    //     callback.MakeCallback(env.Global(), { Error::New(env, std::string("find requires tracker-sparql development headers/libraries at build time; fallback failed: ") + fallback_error).Value(), env.Undefined() });
+    //     return env.Undefined();
+    // }
+    // if (root) g_object_unref(root);
+    // callback.MakeCallback(env.Global(), { env.Null(), resultArray });
+    // return env.Undefined();
+    // #endif
 
     if (index == 0) {
         std::string fallback_error = run_filesystem_fallback();

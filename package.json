@@ -1,6 +1,6 @@
 {
-  "name": "node-gio",
-  "version": "1.0.3",
+  "name": "libgio-node",
+  "version": "1.0.4",
   "description": "C++ libgio utility for node",
   "main": "./build/Release/gio",
   "type": "module",

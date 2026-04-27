@@ -46,7 +46,7 @@ CFLAGS_CC_Debug := \
 	-fno-exceptions \
 	-fno-strict-aliasing \
 	-std=gnu++20 \
-	-I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/tracker-3.0 -I/usr/include/tracker-3.0/libtracker-sparql -I/usr/include/gio-unix-2.0 -I/usr/include/json-glib-1.0 -pthread -I/usr/include/libxml2
+	-I/usr/include/tinysparql-3.0 -I/usr/include/tinysparql-3.0/libtracker-sparql -I/usr/include/gio-unix-2.0 -I/usr/include/json-glib-1.0 -I/usr/include/libxml2 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread
 
 INCS_Debug := \
 	-I/home/michael/.cache/node-gyp/37.10.3/include/node \
@@ -100,7 +100,7 @@ CFLAGS_CC_Release := \
 	-fno-exceptions \
 	-fno-strict-aliasing \
 	-std=gnu++20 \
-	-I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/tracker-3.0 -I/usr/include/tracker-3.0/libtracker-sparql -I/usr/include/gio-unix-2.0 -I/usr/include/json-glib-1.0 -pthread -I/usr/include/libxml2
+	-I/usr/include/tinysparql-3.0 -I/usr/include/tinysparql-3.0/libtracker-sparql -I/usr/include/gio-unix-2.0 -I/usr/include/json-glib-1.0 -I/usr/include/libxml2 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread
 
 INCS_Release := \
 	-I/home/michael/.cache/node-gyp/37.10.3/include/node \
@@ -150,7 +150,7 @@ LDFLAGS_Release := \
 	-m64
 
 LIBS := \
-	-ltracker-sparql-3.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0
+	-lm -ldl -ltinysparql-3.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0
 
 $(obj).target/gio.node: GYP_LDFLAGS := $(LDFLAGS_$(BUILDTYPE))
 $(obj).target/gio.node: LIBS := $(LIBS)
