@@ -2683,18 +2683,19 @@ void connect_network_drive_callback(GObject *source_object, GAsyncResult *res, v
     Napi::Env env = callbackRef->Env();
     Napi::HandleScope scope(env);
 
+
     GError *error = nullptr;
     GFile *location = G_FILE(source_object);
-    // gboolean mounted = g_file_mount_enclosing_volume_finish(location, res, &error);
+    gboolean mounted = g_file_mount_enclosing_volume_finish(location, res, &error);
 
-    if (error) {
-        // Fix 2 & 3: Report error to JS
-        const char* msg = error->message ? error->message : "Unknown error";
+    if (!mounted || error) {
+        // Return the actual error if available, otherwise a fallback message
+        const char* msg = (error && error->message) ? error->message : "Failed to mount network drive (unknown error)";
         callbackRef->Value().MakeCallback(env.Global(), {
             Napi::Error::New(env, msg).Value(),
             env.Undefined()
         });
-        g_error_free(error);
+        if (error) g_error_free(error);
     } else {
         Napi::Object dataObj = Napi::Object::New(env);
         dataObj.Set("name", Napi::String::New(env, "connected"));

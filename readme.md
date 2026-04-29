@@ -1,6 +1,6 @@
-# node-gio
+# libgio-node
 
-`node-gio` is a native Node addon (N-API + GLib/GIO) focused on Linux file and mount operations.
+`libgio-node` is a native Node addon (N-API + GLib/GIO) focused on Linux file and mount operations.
 
 ## Platform and Safety
 
@@ -11,14 +11,19 @@
 ## Install
 
 ```bash
-npm i node-gio
+npm i libgio-node
 ```
 
 ## Import
 
+### For Electron (CommonJS)
 ```js
-import gio from "node-gio";
-// CommonJS: const gio = require("node-gio");
+const gio = require('libgio-node');
+```
+
+### For ESM
+```js
+import gio from 'libgio-node';
 ```
 
 ## Current Exported Functions
@@ -283,4 +288,10 @@ gio.find("report", "/home/user/Documents", {
 ```bash
 npm run build
 ```
+
+---
+
+**Version: 1.0.7**
+
+---
 
