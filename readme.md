@@ -9,6 +9,8 @@
 - This module can modify and delete files. Use with care.
 
 ## Install
+```pre-req
+sudo apt install libgio-2.0-dev
 
 ```bash
 npm i libgio-node
