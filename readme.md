@@ -18,15 +18,17 @@ npm i libgio-node
 
 ## Import
 
-### For Electron (CommonJS)
+### CommonJS
 ```js
 const gio = require('libgio-node');
 ```
 
-### For ESM
+### ESM
 ```js
 import gio from 'libgio-node';
 ```
+
+The ESM entry exports a default object. Use default import style for ESM.
 
 ## Current Exported Functions
 

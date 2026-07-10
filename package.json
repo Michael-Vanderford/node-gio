@@ -1,9 +1,18 @@
 {
   "name": "libgio-node",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "C++ libgio utility for node",
-  "main": "./build/Release/gio",
+  "main": "./index.cjs",
+  "types": "./index.d.ts",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.cjs",
+      "default": "./index.mjs"
+    }
+  },
   "scripts": {
     "build": "npx node-gyp configure build --target=37.10.3 --dist-url=https://electronjs.org/headers",
     "test": "node --test src/tests"
@@ -16,9 +25,11 @@
   "license": "GPLv3",
   "gypfile": true,
   "devDependencies": {
+    "@types/node": "^26.1.1",
     "jest": "^30.2.0",
     "nan": "^2.23.0",
-    "node-gyp": "^11.4.2"
+    "node-gyp": "^11.5.0",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "node-addon-api": "^8.5.0"
