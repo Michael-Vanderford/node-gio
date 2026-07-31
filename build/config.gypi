@@ -499,15 +499,15 @@
     "python": "/usr/bin/python3",
     "standalone_static_library": 1,
     "target": "37.10.3",
-    "global_prefix": "/home/michael/.nvm/versions/node/v24.14.0",
+    "global_prefix": "/home/michael/.nvm/versions/node/v24.16.0",
     "init_module": "/home/michael/.npm-init.js",
-    "globalconfig": "/home/michael/.nvm/versions/node/v24.14.0/etc/npmrc",
-    "node_gyp": "/home/michael/.nvm/versions/node/v24.14.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
+    "globalconfig": "/home/michael/.nvm/versions/node/v24.16.0/etc/npmrc",
+    "node_gyp": "/home/michael/.nvm/versions/node/v24.16.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
     "cache": "/home/michael/.npm",
-    "npm_version": "11.9.0",
-    "prefix": "/home/michael/.nvm/versions/node/v24.14.0",
-    "local_prefix": "/home/michael/source/repos/gio",
+    "npm_version": "11.13.0",
+    "prefix": "/home/michael/.nvm/versions/node/v24.16.0",
+    "local_prefix": "/home/michael/source/repos/libgio-node",
     "userconfig": "/home/michael/.npmrc",
-    "user_agent": "npm/11.9.0 node/v24.14.0 linux x64 workspaces/false"
+    "user_agent": "npm/11.13.0 node/v24.16.0 linux x64 workspaces/false"
   }
 }

@@ -8,9 +8,9 @@
   "exports": {
     ".": {
       "types": "./index.d.ts",
-      "import": "./index.mjs",
+      "import": "./index.cjs",
       "require": "./index.cjs",
-      "default": "./index.mjs"
+      "default": "./index.cjs"
     }
   },
   "scripts": {

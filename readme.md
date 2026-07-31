@@ -30,6 +30,13 @@ import gio from 'libgio-node';
 
 The ESM entry exports a default object. Use default import style for ESM.
 
+## Changelog
+
+### Latest
+
+- Added ESM support via package exports.
+- ESM consumers should use default import:
+
 ## Current Exported Functions
 
 The addon currently exports:

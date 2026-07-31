@@ -1,4 +1,4 @@
-cmd_Release/obj.target/gio/src/gio.o := g++ -o Release/obj.target/gio/src/gio.o ../src/gio.cc '-DNODE_GYP_MODULE_NAME=gio' '-DUSING_UV_SHARED=1' '-DUSING_V8_SHARED=1' '-DV8_DEPRECATION_WARNINGS=1' '-D_GLIBCXX_USE_CXX11_ABI=1' '-D_FILE_OFFSET_BITS=64' '-DELECTRON_ENSURE_CONFIG_GYPI' '-D_LARGEFILE_SOURCE' '-DUSING_ELECTRON_CONFIG_GYPI' '-DV8_COMPRESS_POINTERS' '-DV8_COMPRESS_POINTERS_IN_SHARED_CAGE' '-DV8_31BIT_SMIS_ON_64BIT_ARCH' '-DV8_ENABLE_SANDBOX' '-DV8_EXTERNAL_CODE_SPACE' '-D__STDC_FORMAT_MACROS' '-DOPENSSL_NO_PINSHARED' '-DOPENSSL_THREADS' '-DOPENSSL_NO_ASM' '-DNAPI_DISABLE_CPP_EXCEPTIONS' '-DBUILDING_NODE_EXTENSION' -I/home/michael/.cache/node-gyp/37.10.3/include/node -I/home/michael/.cache/node-gyp/37.10.3/src -I/home/michael/.cache/node-gyp/37.10.3/deps/openssl/config -I/home/michael/.cache/node-gyp/37.10.3/deps/openssl/openssl/include -I/home/michael/.cache/node-gyp/37.10.3/deps/uv/include -I/home/michael/.cache/node-gyp/37.10.3/deps/zlib -I/home/michael/.cache/node-gyp/37.10.3/deps/v8/include -I../node_modules/node-addon-api  -fPIC -pthread -Wall -Wextra -Wno-unused-parameter -m64 -O3 -fno-omit-frame-pointer -fno-rtti -fno-exceptions -fno-strict-aliasing -std=gnu++20 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/tracker-3.0 -I/usr/include/tracker-3.0/libtracker-sparql -I/usr/include/gio-unix-2.0 -I/usr/include/json-glib-1.0 -pthread -I/usr/include/libxml2 -MMD -MF ./Release/.deps/Release/obj.target/gio/src/gio.o.d.raw   -c
+cmd_Release/obj.target/gio/src/gio.o := g++ -o Release/obj.target/gio/src/gio.o ../src/gio.cc '-DNODE_GYP_MODULE_NAME=gio' '-DUSING_UV_SHARED=1' '-DUSING_V8_SHARED=1' '-DV8_DEPRECATION_WARNINGS=1' '-D_GLIBCXX_USE_CXX11_ABI=1' '-D_FILE_OFFSET_BITS=64' '-DELECTRON_ENSURE_CONFIG_GYPI' '-D_LARGEFILE_SOURCE' '-DUSING_ELECTRON_CONFIG_GYPI' '-DV8_COMPRESS_POINTERS' '-DV8_COMPRESS_POINTERS_IN_SHARED_CAGE' '-DV8_31BIT_SMIS_ON_64BIT_ARCH' '-DV8_ENABLE_SANDBOX' '-DV8_EXTERNAL_CODE_SPACE' '-D__STDC_FORMAT_MACROS' '-DOPENSSL_NO_PINSHARED' '-DOPENSSL_THREADS' '-DOPENSSL_NO_ASM' '-DNAPI_DISABLE_CPP_EXCEPTIONS' '-DBUILDING_NODE_EXTENSION' -I/home/michael/.cache/node-gyp/37.10.3/include/node -I/home/michael/.cache/node-gyp/37.10.3/src -I/home/michael/.cache/node-gyp/37.10.3/deps/openssl/config -I/home/michael/.cache/node-gyp/37.10.3/deps/openssl/openssl/include -I/home/michael/.cache/node-gyp/37.10.3/deps/uv/include -I/home/michael/.cache/node-gyp/37.10.3/deps/zlib -I/home/michael/.cache/node-gyp/37.10.3/deps/v8/include -I../node_modules/node-addon-api  -fPIC -pthread -Wall -Wextra -Wno-unused-parameter -m64 -O3 -fno-omit-frame-pointer -fno-rtti -fno-exceptions -fno-strict-aliasing -std=gnu++20 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -MMD -MF ./Release/.deps/Release/obj.target/gio/src/gio.o.d.raw   -c
 Release/obj.target/gio/src/gio.o: ../src/gio.cc \
  ../node_modules/node-addon-api/napi.h \
  /home/michael/.cache/node-gyp/37.10.3/include/node/node_api.h \
@@ -182,6 +182,9 @@ Release/obj.target/gio/src/gio.o: ../src/gio.cc \
  /usr/include/glib-2.0/gio/giomodule.h /usr/include/glib-2.0/gmodule.h \
  /usr/include/glib-2.0/gmodule/gmodule-visibility.h \
  /usr/include/glib-2.0/gio/gioscheduler.h \
+ /usr/include/glib-2.0/gio/giptosmessage.h \
+ /usr/include/glib-2.0/gio/gsocketcontrolmessage.h \
+ /usr/include/glib-2.0/gio/gipv6tclassmessage.h \
  /usr/include/glib-2.0/gio/glistmodel.h \
  /usr/include/glib-2.0/gio/gliststore.h \
  /usr/include/glib-2.0/gio/gloadableicon.h \
@@ -228,7 +231,6 @@ Release/obj.target/gio/src/gio.o: ../src/gio.cc \
  /usr/include/glib-2.0/gio/gsocketclient.h \
  /usr/include/glib-2.0/gio/gsocketconnectable.h \
  /usr/include/glib-2.0/gio/gsocketconnection.h \
- /usr/include/glib-2.0/gio/gsocketcontrolmessage.h \
  /usr/include/glib-2.0/gio/gsocketlistener.h \
  /usr/include/glib-2.0/gio/gsocketservice.h \
  /usr/include/glib-2.0/gio/gsrvtarget.h \
@@ -460,6 +462,9 @@ Release/obj.target/gio/src/gio.o: ../src/gio.cc \
 /usr/include/glib-2.0/gmodule.h:
 /usr/include/glib-2.0/gmodule/gmodule-visibility.h:
 /usr/include/glib-2.0/gio/gioscheduler.h:
+/usr/include/glib-2.0/gio/giptosmessage.h:
+/usr/include/glib-2.0/gio/gsocketcontrolmessage.h:
+/usr/include/glib-2.0/gio/gipv6tclassmessage.h:
 /usr/include/glib-2.0/gio/glistmodel.h:
 /usr/include/glib-2.0/gio/gliststore.h:
 /usr/include/glib-2.0/gio/gloadableicon.h:
@@ -507,7 +512,6 @@ Release/obj.target/gio/src/gio.o: ../src/gio.cc \
 /usr/include/glib-2.0/gio/gsocketclient.h:
 /usr/include/glib-2.0/gio/gsocketconnectable.h:
 /usr/include/glib-2.0/gio/gsocketconnection.h:
-/usr/include/glib-2.0/gio/gsocketcontrolmessage.h:
 /usr/include/glib-2.0/gio/gsocketlistener.h:
 /usr/include/glib-2.0/gio/gsocketservice.h:
 /usr/include/glib-2.0/gio/gsrvtarget.h:
