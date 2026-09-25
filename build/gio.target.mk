@@ -13,10 +13,11 @@ DEFS_Debug := \
 	'-D_LARGEFILE_SOURCE' \
 	'-DUSING_ELECTRON_CONFIG_GYPI' \
 	'-DV8_COMPRESS_POINTERS' \
-	'-DV8_COMPRESS_POINTERS_IN_SHARED_CAGE' \
+	'-DV8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES' \
 	'-DV8_31BIT_SMIS_ON_64BIT_ARCH' \
 	'-DV8_ENABLE_SANDBOX' \
 	'-DV8_EXTERNAL_CODE_SPACE' \
+	'-DV8_CPPGC_MICROTASK_QUEUE' \
 	'-D__STDC_FORMAT_MACROS' \
 	'-DOPENSSL_NO_PINSHARED' \
 	'-DOPENSSL_THREADS' \
@@ -49,13 +50,13 @@ CFLAGS_CC_Debug := \
 	-I/usr/include/libmount -I/usr/include/blkid -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread
 
 INCS_Debug := \
-	-I/home/michael/.cache/node-gyp/37.10.3/include/node \
-	-I/home/michael/.cache/node-gyp/37.10.3/src \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/openssl/config \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/openssl/openssl/include \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/uv/include \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/zlib \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/v8/include \
+	-I/home/michael/.cache/node-gyp/44.4.5/include/node \
+	-I/home/michael/.cache/node-gyp/44.4.5/src \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/openssl/config \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/openssl/openssl/include \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/uv/include \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/zlib \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/v8/include \
 	-I$(srcdir)/node_modules/node-addon-api
 
 DEFS_Release := \
@@ -69,10 +70,11 @@ DEFS_Release := \
 	'-D_LARGEFILE_SOURCE' \
 	'-DUSING_ELECTRON_CONFIG_GYPI' \
 	'-DV8_COMPRESS_POINTERS' \
-	'-DV8_COMPRESS_POINTERS_IN_SHARED_CAGE' \
+	'-DV8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES' \
 	'-DV8_31BIT_SMIS_ON_64BIT_ARCH' \
 	'-DV8_ENABLE_SANDBOX' \
 	'-DV8_EXTERNAL_CODE_SPACE' \
+	'-DV8_CPPGC_MICROTASK_QUEUE' \
 	'-D__STDC_FORMAT_MACROS' \
 	'-DOPENSSL_NO_PINSHARED' \
 	'-DOPENSSL_THREADS' \
@@ -103,13 +105,13 @@ CFLAGS_CC_Release := \
 	-I/usr/include/libmount -I/usr/include/blkid -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread
 
 INCS_Release := \
-	-I/home/michael/.cache/node-gyp/37.10.3/include/node \
-	-I/home/michael/.cache/node-gyp/37.10.3/src \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/openssl/config \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/openssl/openssl/include \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/uv/include \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/zlib \
-	-I/home/michael/.cache/node-gyp/37.10.3/deps/v8/include \
+	-I/home/michael/.cache/node-gyp/44.4.5/include/node \
+	-I/home/michael/.cache/node-gyp/44.4.5/src \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/openssl/config \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/openssl/openssl/include \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/uv/include \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/zlib \
+	-I/home/michael/.cache/node-gyp/44.4.5/deps/v8/include \
 	-I$(srcdir)/node_modules/node-addon-api
 
 OBJS := \

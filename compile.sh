@@ -41,4 +41,4 @@
 #   exit 1
 # fi
 
-npx node-gyp configure build --target=37.10.3 --dist-url=https://electronjs.org/headers
+npx node-gyp configure build --target=44.4.5 --dist-url=https://electronjs.org/headers

@@ -1,7 +1,7 @@
 # Makefile to run node-gyp configure and build
 
 NODE_GYP := npx node-gyp
-ELECTRON_TARGET := 37.10.3
+ELECTRON_TARGET := 44.4.5
 DIST_URL := https://electronjs.org/headers
 
 # Default target

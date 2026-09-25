@@ -338,8 +338,8 @@ ifeq ($(strip $(foreach prefix,$(NO_LOAD),\
 endif
 
 quiet_cmd_regen_makefile = ACTION Regenerating $@
-cmd_regen_makefile = cd $(srcdir); /home/michael/source/repos/libgio-node/node_modules/node-gyp/gyp/gyp_main.py -fmake --ignore-environment "-Dlibrary=shared_library" "-Dvisibility=default" "-Dnode_root_dir=/home/michael/.cache/node-gyp/37.10.3" "-Dnode_gyp_dir=/home/michael/source/repos/libgio-node/node_modules/node-gyp" "-Dnode_lib_file=/home/michael/.cache/node-gyp/37.10.3/<(target_arch)/node.lib" "-Dmodule_root_dir=/home/michael/source/repos/libgio-node" "-Dnode_engine=v8" "--depth=." "-Goutput_dir=." "--generator-output=build" -I/home/michael/source/repos/libgio-node/build/config.gypi -I/home/michael/source/repos/libgio-node/node_modules/node-gyp/addon.gypi -I/home/michael/.cache/node-gyp/37.10.3/include/node/common.gypi "--toplevel-dir=." binding.gyp
-Makefile: $(srcdir)/../../../.cache/node-gyp/37.10.3/include/node/common.gypi $(srcdir)/binding.gyp $(srcdir)/build/config.gypi $(srcdir)/node_modules/node-gyp/addon.gypi
+cmd_regen_makefile = cd $(srcdir); /home/michael/source/repos/libgio-node/node_modules/node-gyp/gyp/gyp_main.py -fmake --ignore-environment "-Dlibrary=shared_library" "-Dvisibility=default" "-Dnode_root_dir=/home/michael/.cache/node-gyp/44.4.5" "-Dnode_gyp_dir=/home/michael/source/repos/libgio-node/node_modules/node-gyp" "-Dnode_lib_file=/home/michael/.cache/node-gyp/44.4.5/<(target_arch)/node.lib" "-Dmodule_root_dir=/home/michael/source/repos/libgio-node" "-Dnode_engine=v8" "--depth=." "-Goutput_dir=." "--generator-output=build" -I/home/michael/source/repos/libgio-node/build/config.gypi -I/home/michael/source/repos/libgio-node/node_modules/node-gyp/addon.gypi -I/home/michael/.cache/node-gyp/44.4.5/include/node/common.gypi "--toplevel-dir=." binding.gyp
+Makefile: $(srcdir)/../../../.cache/node-gyp/44.4.5/include/node/common.gypi $(srcdir)/binding.gyp $(srcdir)/build/config.gypi $(srcdir)/node_modules/node-gyp/addon.gypi
 	$(call do_cmd,regen_makefile)
 
 # "all" is a concatenation of the "all" targets from all the included
